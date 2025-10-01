@@ -1,0 +1,21 @@
+﻿using LibraryManagementSystem.Models;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace LibraryManagementSystem.Configurations
+{
+    internal class FineConfig : IEntityTypeConfiguration<Fine>
+    {
+        public void Configure(EntityTypeBuilder<Fine> builder)
+        {
+            builder.Property(x => x.Amount).HasPrecision(6, 2);
+            builder.Property(x=>x.IssuedDate).HasDefaultValueSql("GETDATE()");
+            builder.Property(x => x.Status).HasConversion<string>();
+        }
+    }
+}
